@@ -1,0 +1,20 @@
+/* Skin: HOLIDAY — the office dressed for the season (Spec §2).
+   Deep pine green ground, holly red frame, gold marquee, snow-light dots. */
+body{
+  --ink:#f4f1e6; --dim:#b9c4ae; --glass:rgba(14,30,20,.88); --line:rgba(220,190,120,.35);
+  --accent:#e8b64c; --accent-ink:#241a02; --danger:#ff8a7a;
+  --frame:#7a1f1f; --frame-edge:#b3392f; --marquee:#ffd968;
+  --square-bg:linear-gradient(180deg,#173d27,#0e2a1a);
+  --radius:16px;
+  background:
+    radial-gradient(900px 420px at 80% -10%, rgba(232,182,76,.20), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(179,57,47,.22), transparent 55%),
+    radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.85) 50%, transparent 51%),
+    radial-gradient(2px 2px at 68% 12%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 84% 34%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(2px 2px at 34% 8%, rgba(255,255,255,.6) 50%, transparent 51%),
+    linear-gradient(165deg,#0d2b1a 0%, #081f12 60%, #06170d 100%);
+  background-attachment: fixed;
+}
+.marquee-dot{ background:#ffd968; }
+.square-tag{ color:#d8a7a0; }
