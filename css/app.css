@@ -1,0 +1,155 @@
+/* Apex Conference — structure. All dressing comes from the active skin
+   (skins/<name>.css) through the variables below; this file is the bones:
+   layout, the board, the squares, the seats, and the no-hang states. */
+:root{
+  --ink:#eef3f6; --dim:#9fb2bd; --glass:rgba(16,26,34,.88); --line:rgba(148,196,220,.28);
+  --accent:#ffc233; --accent-ink:#161006; --danger:#ff7a6b;
+  --frame:#2a2f33; --frame-edge:#454e54; --marquee:#ffc233;
+  --square-bg:linear-gradient(180deg,#1b2831,#101a21);
+  --radius:14px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%;}
+body{
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  min-height:100dvh;
+  display:flex; flex-direction:column;
+  padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right))
+          calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+}
+header{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+.wordmark{font-weight:800; letter-spacing:.22em; font-size:20px;}
+.wordmark span{color:var(--accent);}
+.tag{color:var(--dim); font-size:12.5px; letter-spacing:.08em;}
+.version{margin-left:auto; color:var(--dim); font-size:12px; letter-spacing:.1em;}
+main{flex:1; display:flex; flex-direction:column; min-height:0; margin-top:12px; gap:12px;}
+.plate{
+  background:var(--glass); border:1px solid var(--line); border-radius:18px;
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 18px 50px rgba(0,0,0,.45);
+}
+.center-plate{padding:28px 24px; max-width:680px; width:100%; margin:auto;}
+.center-plate h1{font-size:29px; line-height:1.15; font-weight:800;}
+.center-plate h2{font-size:23px; line-height:1.2; font-weight:800;}
+.center-plate p{color:var(--dim); font-size:15.5px; line-height:1.55; margin-top:12px;}
+.center-plate p strong{color:var(--ink);}
+.big-btn{
+  display:block; width:100%; margin-top:22px; padding:19px 18px;
+  font-size:19px; font-weight:800; letter-spacing:.04em;
+  color:var(--accent-ink); background:linear-gradient(180deg,var(--marquee),var(--accent));
+  border:none; border-radius:999px; cursor:pointer;
+}
+.big-btn:active{transform:translateY(1px);}
+.big-btn[disabled]{opacity:.55; cursor:wait;}
+.ghost-btn{
+  display:block; width:100%; margin-top:12px; padding:13px; font-size:15px; font-weight:700;
+  color:var(--ink); background:transparent; border:1px solid var(--line); border-radius:999px; cursor:pointer;
+}
+.fineprint{margin-top:16px; font-size:12.5px; line-height:1.5; color:var(--dim);}
+#gateReason{color:var(--ink);}
+#gateForm{margin-top:18px;}
+#gateText{
+  width:100%; padding:13px 14px; border-radius:10px; border:1px solid var(--line);
+  background:rgba(0,0,0,.35); color:var(--ink); font-size:14px;
+}
+.state-hidden{display:none !important;}
+
+/* ---------- the board ---------- */
+#roomView{display:none; flex-direction:column; gap:12px; min-height:0; flex:1;}
+#boardPlate{padding:12px;}
+#marquee{
+  display:flex; align-items:center; gap:8px; padding:6px 10px 10px;
+}
+.marquee-dot{width:11px; height:11px; border-radius:50%; background:var(--marquee);
+  box-shadow:0 0 10px var(--marquee); flex:none;}
+.marquee-dot.dim{opacity:.35; box-shadow:none;}
+#boardTitle{font-weight:800; letter-spacing:.18em; font-size:15px; margin:0 4px; white-space:nowrap;}
+#boardCount{margin-left:auto; color:var(--dim); font-size:12px; letter-spacing:.08em; white-space:nowrap;}
+@media (max-width:560px){
+  #marquee{flex-wrap:wrap;}
+  #boardTitle{font-size:13px;}
+  #boardCount{margin-left:0; width:100%; order:5; padding-top:2px;}
+}
+#squares{
+  display:grid; grid-template-columns:repeat(var(--cols,3),1fr); gap:10px;
+}
+.square{
+  border:3px solid var(--frame-edge); border-radius:var(--radius);
+  background:var(--square-bg); padding:10px 8px 8px; text-align:center;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.35);
+  min-width:0;
+}
+.square-face{
+  font-size:30px; font-weight:800; color:var(--accent); line-height:1.1;
+  height:44px; display:flex; align-items:center; justify-content:center;
+}
+.square-secretary .square-face{color:var(--marquee);}
+.square-plate{
+  font-size:13px; font-weight:700; letter-spacing:.03em; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+}
+.square-tag{font-size:10px; letter-spacing:.16em; color:var(--dim); margin-top:2px;}
+#stagePlate{padding:10px; display:flex; flex-direction:column; flex:1; min-height:220px;}
+#stage{flex:1; min-height:200px; border-radius:12px; overflow:hidden; background:#000; position:relative;}
+#stage iframe{width:100%; height:100%; border:0; display:block;}
+#benchStage{
+  position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+  text-align:center; padding:24px; color:var(--dim); font-size:15px; line-height:1.55;
+  background:repeating-linear-gradient(45deg,#0b1116,#0b1116 18px,#0e151b 18px,#0e151b 36px);
+}
+#statusLine{padding:10px 6px 2px; color:var(--dim); font-size:14px; min-height:24px;}
+
+/* ---------- lower deck: secretary + pipes ---------- */
+#lowerDeck{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+@media (max-width:760px){ #lowerDeck{grid-template-columns:1fr;} }
+.deck-plate{padding:16px;}
+.deck-plate h3{font-size:14px; letter-spacing:.14em; font-weight:800;}
+.deck-plate .sub{color:var(--dim); font-size:12.5px; margin-top:4px; line-height:1.45;}
+#secFeed{
+  margin-top:10px; height:190px; overflow-y:auto; border:1px solid var(--line);
+  border-radius:10px; padding:10px; background:rgba(0,0,0,.28);
+  font-size:13.5px; line-height:1.45;
+}
+.sec-line{margin-bottom:7px;}
+.sec-meta{color:var(--dim); font-size:11px; letter-spacing:.04em; display:block;}
+.sec-excerpt .sec-body{color:var(--accent);}
+.sec-decision .sec-body{font-weight:700;}
+.sec-event .sec-body{color:var(--dim); font-style:italic;}
+#secForm{display:flex; gap:8px; margin-top:10px;}
+#secInput{
+  flex:1; padding:11px 12px; border-radius:10px; border:1px solid var(--line);
+  background:rgba(0,0,0,.35); color:var(--ink); font-size:14px; min-width:0;
+}
+#secSend, #secDump{
+  padding:11px 14px; border-radius:10px; border:1px solid var(--line); cursor:pointer;
+  background:transparent; color:var(--ink); font-weight:700; font-size:13.5px; white-space:nowrap;
+}
+#secDump{color:var(--accent); border-color:var(--accent);}
+.pipe-seat{
+  margin-top:10px; border:1px dashed var(--line); border-radius:10px; padding:10px 12px;
+}
+.pipe-seat .pipe-name{font-weight:800; font-size:13.5px; letter-spacing:.05em;}
+.pipe-seat .pipe-state{
+  display:inline-block; margin-left:8px; font-size:10.5px; letter-spacing:.14em;
+  color:var(--danger); border:1px solid var(--danger); border-radius:6px; padding:2px 6px;
+  vertical-align:middle;
+}
+.pipe-seat p{color:var(--dim); font-size:12.5px; line-height:1.45; margin-top:5px;}
+
+/* ---------- decor bar ---------- */
+#decorBar{display:none; align-items:center; gap:8px; flex-wrap:wrap; padding:12px 16px;}
+#decorBar .decor-label{font-size:12px; letter-spacing:.14em; color:var(--dim); font-weight:800;}
+.skin-btn{
+  padding:8px 13px; border-radius:999px; border:1px solid var(--line); cursor:pointer;
+  background:transparent; color:var(--ink); font-size:13px; font-weight:700;
+}
+.skin-btn[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink); border-color:var(--accent);}
+
+#failPlate h2{color:var(--danger);}
+#failPlate a{
+  display:block; text-align:center; text-decoration:none; margin-top:22px; padding:17px;
+  font-size:17px; font-weight:800; color:var(--accent-ink);
+  background:linear-gradient(180deg,var(--marquee),var(--accent)); border-radius:999px;
+}
+footer{margin-top:12px; color:var(--dim); font-size:12px; text-align:center; letter-spacing:.06em;}
