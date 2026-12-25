@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apex Conference — Apex Air Solutions</title>
+<link rel="stylesheet" href="css/app.css">
+<link id="skinLink" rel="stylesheet" href="skins/plate.css">
+</head>
+<body data-skin="plate">
+<header>
+  <div class="wordmark">APEX<span>.</span></div>
+  <div class="tag">CONFERENCE &middot; APEX AIR SOLUTIONS</div>
+  <div class="version">vc1 &middot; <button id="infoBtn" type="button" style="background:none;border:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;text-decoration:underline;">INFO</button></div>
+</header>
+
+<main>
+  <!-- ============ THE GATE (closed admission, signed-token) ============ -->
+  <section id="gatePlate" class="plate center-plate">
+    <h1>This room is closed.</h1>
+    <p id="gateReason">Checking your link&hellip;</p>
+    <form id="gateForm">
+      <input id="gateText" type="text" autocomplete="off" spellcheck="false"
+             placeholder="Paste the seat link the host sent you">
+      <button class="big-btn" id="gateBtn" type="submit">CHECK THIS LINK</button>
+    </form>
+    <p class="fineprint">Seats enter by a signed Apex link from the host &mdash; the portable
+      signed-token pattern, proven on the Ember CB bench. No accounts, no passwords, no
+      self-signup: the token is the seat. A lapsed or unknown link lands here, in plain
+      words &mdash; never on an error page and never on a hang.</p>
+  </section>
+
+  <!-- ============ THE LOBBY (admitted) ============ -->
+  <section id="lobbyPlate" class="plate center-plate state-hidden">
+    <h1>You&rsquo;re on the list.</h1>
+    <p id="lobbyWho"></p>
+    <p>When you join, your square is dealt on the board with everybody else&rsquo;s.
+       The board shows who is actually here &mdash; squares are made by arrivals,
+       and the count on the board is the count in the room.</p>
+    <label style="display:flex; gap:10px; align-items:flex-start; margin-top:18px; font-size:15px; line-height:1.45;">
+      <input type="checkbox" id="secToggle" checked style="margin-top:3px; width:18px; height:18px;">
+      <span><strong>Seat the Secretary</strong> &mdash; the ledger seat. It answers from its
+      excerpt library and keeps the sitting&rsquo;s record and decisions ledger for the dump at close.</span>
+    </label>
+    <button id="joinBtn" class="big-btn" type="button">JOIN THE ROOM</button>
+    <p class="fineprint">Honest small print: this door and the board are ours. For now the live
+      video itself rides Jitsi&rsquo;s public bridges (meet.jit.si) &mdash; the same proven plumbing
+      the Conference Door runs on. House pipes, the mesh leg, and the hop-net seat are later
+      stages, and this page says so until they land.</p>
+  </section>
+
+  <!-- ============ THE ROOM ============ -->
+  <div id="roomView">
+    <div id="decorBar" class="plate">
+      <span class="decor-label">TODAY&rsquo;S DECOR: <span id="decorName">Guard Plate</span></span>
+      <span id="skinBtns"></span>
+      <span id="decorNote" class="fineprint" style="margin-top:0;"></span>
+    </div>
+
+    <section id="boardPlate" class="plate">
+      <div id="marquee">
+        <span class="marquee-dot"></span><span class="marquee-dot dim"></span><span class="marquee-dot"></span>
+        <span id="boardTitle">APEX CONFERENCE</span>
+        <span id="boardCount">SEATS ON THE BOARD: 0 &middot; LINKS OUT: 16</span>
+        <span class="marquee-dot"></span><span class="marquee-dot dim"></span><span class="marquee-dot"></span>
+      </div>
+      <div id="squares"></div>
+    </section>
+
+    <section id="stagePlate" class="plate">
+      <div id="stage">
+        <div id="benchStage">BENCH STAGE &mdash; the live video bridge is not loaded in bench mode.
+          The board, the gate, the decor, and the Secretary Seat around this plate are the real
+          build, exercised as shipped. Live multi-party video is benched on real devices, not here.</div>
+      </div>
+      <div id="statusLine">Ringing the room&hellip;</div>
+      <button id="leaveBtn" class="ghost-btn" type="button">LEAVE THE ROOM</button>
+    </section>
+
+    <section id="benchPanel" class="plate deck-plate state-hidden">
+      <h3>BENCH PANEL</h3>
+      <p class="sub">Bench only (?bench=1). Simulated arrivals drive the same deal/undeal code
+        the live bridge events drive &mdash; labeled here because the bench does not pretend
+        these are real devices.</p>
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <button id="benchArrive" class="skin-btn" type="button">DEAL AN ARRIVAL</button>
+        <button id="benchLeave" class="skin-btn" type="button">REMOVE LAST ARRIVAL</button>
+      </div>
+    </section>
+
+    <div id="lowerDeck">
+      <section class="plate deck-plate" id="secretaryPlate">
+        <h3>SECRETARY SEAT &mdash; THE LEDGER SEAT</h3>
+        <p class="sub">Text seat. Answers from its excerpt library; everything is recorded.
+          Mark a settled item with <strong>/decision</strong> and it goes in the ledger.</p>
+        <div id="secFeed" aria-live="polite"></div>
+        <form id="secForm">
+          <input id="secInput" type="text" autocomplete="off" placeholder="Speak to the room&hellip;">
+          <button id="secSend" type="submit">SEND</button>
+          <button id="secDump" type="button">DUMP THE RECORD</button>
+        </form>
+      </section>
+
+      <section class="plate deck-plate" id="pipesPlate">
+        <h3>HOUSE PIPES &mdash; LATER STAGES</h3>
+        <p class="sub">Seats are dealt for the stages the spec names. A seat that is not wired
+          says so on its face &mdash; it does not pretend.</p>
+        <div class="pipe-seat">
+          <span class="pipe-name">THE MESH LEG</span><span class="pipe-state">NOT YET WIRED</span>
+          <p>Seamless Voice over the house mesh: CYD and Heltec relays to the QR-provisioned
+            gateway on the sovereign CB network, SIM-free. Today this room still needs
+            ordinary internet on both ends.</p>
+        </div>
+        <div class="pipe-seat">
+          <span class="pipe-name">HOP-NET SEAT</span><span class="pipe-state">NOT YET WIRED</span>
+          <p>Native seats pushing an eight-second CB clip or a little music through their
+            square, on the Boombox hop proof. The hop is proven between two Boombox seats;
+            the room as a sink is a later stage.</p>
+        </div>
+        <div class="pipe-seat">
+          <span class="pipe-name">NATIVE CALL-ROUTE SEAT</span><span class="pipe-state">NOT YET WIRED</span>
+          <p>An Apex Call on the phone&rsquo;s video-call button, with Apex numbers under the
+            number&rsquo;s law ($10, no email). Today the textable link is the door.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ FAILURE (plain words, never a hang) ============ -->
+  <section id="failPlate" class="plate center-plate state-hidden">
+    <h2>The video line didn&rsquo;t answer.</h2>
+    <p id="failText">The call plumbing didn&rsquo;t load from this page. Nothing is wrong with the
+      room itself &mdash; the same room is open at Jitsi, and this button takes you straight into it:</p>
+    <a href="https://meet.jit.si/ApexFamily369">JOIN THE SAME ROOM AT JITSI</a>
+    <button id="retryBtn" class="ghost-btn" type="button">Try this door again</button>
+  </section>
+
+  <!-- ============ INFO ============ -->
+  <section id="infoPlate" class="plate center-plate state-hidden">
+    <h2>About this build</h2>
+    <p><strong>Apex Conference, vc1</strong> &mdash; built Dec 25, 2026 to the house spec
+      (apex-conference-spec-2026-12-25). Vanilla HTML/CSS/JS, no frameworks.</p>
+    <p><strong>Wired and benched:</strong> the signed-token gate; the dynamic board (squares by
+      arrival, Hollywood Squares framing); host-set decor skins (Guard Plate, Holiday, Outer
+      Space, Combat Terminal, Day Office); the Secretary Seat (excerpt library + stenographer
+      record + decisions ledger + journal dump); failure states in plain words.</p>
+    <p><strong>Not yet wired, named on their seats:</strong> house media pipes (live video rides
+      Jitsi&rsquo;s public bridges today), the mesh leg, the native call-route seat, and the
+      hop-net clip/music inject. Real multi-party audio/video between real devices is the
+      owner&rsquo;s hand grade, not a bench claim.</p>
+    <button id="infoClose" class="ghost-btn" type="button">BACK TO THE DOOR</button>
+  </section>
+</main>
+
+<footer>APEX CONFERENCE &middot; ROOM: APEX FAMILY &middot; APEX AIR SOLUTIONS</footer>
+
+<script src="js/gate-config.js"></script>
+<script src="js/gate.js"></script>
+<script src="js/secretary-excerpts.js"></script>
+<script src="js/secretary.js"></script>
+<script src="js/board.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
