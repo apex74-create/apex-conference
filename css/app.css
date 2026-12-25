@@ -116,7 +116,16 @@ main{flex:1; display:flex; flex-direction:column; min-height:0; margin-top:12px;
 .sec-excerpt .sec-body{color:var(--accent);}
 .sec-decision .sec-body{font-weight:700;}
 .sec-event .sec-body{color:var(--dim); font-style:italic;}
-#secForm{display:flex; gap:8px; margin-top:10px;}
+#secForm{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+/* Bounds fix ported back from the native face (Gate 5; native vc1
+   bench found it, this tree carried the same defect): a deck plate is
+   a grid item and must be allowed to shrink to the glass; the
+   secretary form's unwrapped row (input + SEND + DUMP THE RECORD)
+   otherwise forces the whole lower deck ~100px wider than a phone,
+   and the browser hides it by shrinking the page. Wrapping the form
+   and zeroing the grid items' minimum width keeps every plate inside
+   the glass at phone aspect. */
+#lowerDeck>*{min-width:0;}
 #secInput{
   flex:1; padding:11px 12px; border-radius:10px; border:1px solid var(--line);
   background:rgba(0,0,0,.35); color:var(--ink); font-size:14px; min-width:0;
