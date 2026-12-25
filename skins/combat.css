@@ -1,0 +1,17 @@
+/* Skin: COMBAT TERMINAL — the office at the field desk (Spec §2).
+   Olive-black ground, squared corners, amber terminal light, no gloss. */
+body{
+  --ink:#e6e2cf; --dim:#a3a184; --glass:rgba(18,20,12,.92); --line:rgba(190,180,120,.32);
+  --accent:#ffb400; --accent-ink:#1c1402; --danger:#ff6b57;
+  --frame:#2e331f; --frame-edge:#5a6136; --marquee:#ffb400;
+  --square-bg:linear-gradient(180deg,#22261a,#14160e);
+  --radius:3px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px),
+    linear-gradient(165deg,#171a10 0%, #101208 60%, #0a0b06 100%);
+  background-attachment: fixed;
+}
+.square{ box-shadow: inset 0 0 0 2px rgba(0,0,0,.55); }
+.plate{ border-radius:6px; }
+.marquee-dot{ border-radius:2px; box-shadow:none; }
+.big-btn, #failPlate a{ border-radius:4px; }
