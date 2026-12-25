@@ -1,0 +1,18 @@
+/* Skin: GUARD PLATE — the first skin of record (Spec §2).
+   The riveted plate ground from the Browser Guard kit (Dec 16, 2026),
+   the same plate the Conference Door wears today. */
+body{
+  --ink:#eef3f6; --dim:#9fb2bd; --glass:rgba(16,26,34,.85); --line:rgba(148,196,220,.28);
+  --accent:#ffc233; --accent-ink:#161006; --danger:#ff7a6b;
+  --frame:#3a3f42; --frame-edge:#6b7176; --marquee:#ffc233;
+  --square-bg:linear-gradient(180deg,rgba(27,40,49,.92),rgba(13,22,29,.92));
+  --radius:14px;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(64,140,180,.30), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(255,194,51,.12), transparent 55%),
+    linear-gradient(160deg, rgba(5,10,8,.74) 0%, rgba(5,10,8,.82) 55%, rgba(4,8,7,.88) 100%),
+    url("../assets/guard-plate-texture.jpg") center top / cover no-repeat,
+    linear-gradient(160deg,#0a1219 0%, #0d1a24 55%, #081018 100%);
+  background-attachment: fixed;
+}
+.square{ box-shadow: inset 0 0 0 2px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.14), 0 6px 18px rgba(0,0,0,.4); }
