@@ -1,0 +1,17 @@
+/* Skin: DAY OFFICE — the plain working dress (Spec §2).
+   Light, clean, nothing performing: the board in office clothes. */
+body{
+  --ink:#1d2733; --dim:#5c6d7d; --glass:rgba(255,255,255,.92); --line:rgba(60,90,120,.28);
+  --accent:#0f6cbd; --accent-ink:#ffffff; --danger:#c4320a;
+  --frame:#d7dee5; --frame-edge:#9fb2c3; --marquee:#0f6cbd;
+  --square-bg:linear-gradient(180deg,#ffffff,#edf2f6);
+  --radius:14px;
+  background:
+    radial-gradient(1000px 480px at 85% -10%, rgba(15,108,189,.10), transparent 60%),
+    linear-gradient(160deg,#f4f7fa 0%, #e8eef3 55%, #dde6ee 100%);
+  background-attachment: fixed;
+}
+.square-face{ color:#0f6cbd; }
+.sec-meta{ color:#5c6d7d; }
+#secFeed, #secInput, #gateText{ background:rgba(255,255,255,.75); color:#1d2733; }
+.sec-excerpt .sec-body{ color:#0f6cbd; }
